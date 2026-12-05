@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apsarora - សេវាកម្ម Top Up Robux ខ្មែរ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kantumruy Pro for modern Khmer & Outfit for gaming numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      /* Default Theme: Dark Purple & Pink (ងងឹត ស្វាយ និងផ្កាឈូក) */
+      --bg-primary: #0d0714;
+      --bg-secondary: #170d24;
+      --bg-card: rgba(29, 17, 45, 0.85);
+      --bg-card-hover: rgba(45, 25, 69, 0.95);
+      --accent-main: #d946ef;
+      --accent-secondary: #8b5cf6;
+      --accent-glow: rgba(217, 70, 239, 0.45);
+      --gold-accent: #f59e0b;
+      --gold-light: #fde68a;
+      --border-color: rgba(217, 70, 239, 0.28);
+      --gradient-hero: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.28) 0%, rgba(236, 72, 153, 0.14) 45%, rgba(13, 7, 20, 1) 85%);
+      --btn-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    }
+
+    /* Theme 2: Pink / Magenta (ផ្កាឈូក) */
+    [data-theme="pink"] {
+      --bg-primary: #140610;
+      --bg-secondary: #220b1b;
+      --bg-card: rgba(44, 15, 35, 0.85);
+      --bg-card-hover: rgba(66, 21, 52, 0.95);
+      --accent-main: #ff2e93;
+      --accent-secondary: #fb7185;
+      --accent-glow: rgba(255, 46, 147, 0.45);
+      --gold-accent: #fbbf24;
+      --gold-light: #fef08a;
+      --border-color: rgba(255, 46, 147, 0.32);
+      --gradient-hero: radial-gradient(circle at 50% 0%, rgba(255, 46, 147, 0.3) 0%, rgba(244, 63, 94, 0.15) 45%, rgba(20, 6, 16, 1) 85%);
+      --btn-gradient: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+    }
+
+    /* Theme 3: Crimson / Red (ក្រហម) */
+    [data-theme="red"] {
+      --bg-primary: #140507;
+      --bg-secondary: #22090d;
+      --bg-card: rgba(44, 13, 18, 0.85);
+      --bg-card-hover: rgba(68, 19, 27, 0.95);
+      --accent-main: #ef4444;
+      --accent-secondary: #f97316;
+      --accent-glow: rgba(239, 68, 68, 0.45);
+      --gold-accent: #f59e0b;
+      --gold-light: #fde68a;
+      --border-color: rgba(239, 68, 68, 0.32);
+      --gradient-hero: radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.32) 0%, rgba(245, 158, 11, 0.12) 45%, rgba(20, 5, 7, 1) 85%);
+      --btn-gradient: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+    }
+
+    /* Theme 4: Emerald / Green (បៃតង) */
+    [data-theme="green"] {
+      --bg-primary: #04120c;
+      --bg-secondary: #091f16;
+      --bg-card: rgba(13, 42, 30, 0.85);
+      --bg-card-hover: rgba(19, 62, 44, 0.95);
+      --accent-main: #10b981;
+      --accent-secondary: #14b8a6;
+      --accent-glow: rgba(16, 185, 129, 0.45);
+      --gold-accent: #fbbf24;
+      --gold-light: #fef08a;
+      --border-color: rgba(16, 185, 129, 0.32);
+      --gradient-hero: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.28) 0%, rgba(20, 184, 166, 0.14) 45%, rgba(4, 18, 12, 1) 85%);
+      --btn-gradient: linear-gradient(135deg, #059669 0%, #14b8a6 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      background-color: var(--bg-primary);
+      color: #f8fafc;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-num {
+      font-family: 'Outfit', 'Kantumruy Pro', sans-serif;
+    }
+
+    /* Khmer Kbach Subtle Background Pattern */
+    .kbach-bg {
+      background-image: 
+        radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    .hero-backdrop {
+      background: var(--gradient-hero);
+    }
+
+    /* Apsara Golden Frame & Glow */
+    .apsara-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .apsara-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-main);
+      box-shadow: 0 10px 35px var(--accent-glow);
+    }
+
+    .apsara-btn {
+      background: var(--btn-gradient);
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .apsara-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 28px var(--accent-glow);
+    }
+
+    .apsara-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Gold Shimmer Text for Apsara Brand */
+    .apsara-gold-text {
+      background: linear-gradient(90deg, #fde68a 0%, #f59e0b 40%, #fffbeb 60%, #d97706 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 4s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Floating Apsara Halo Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-apsara-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Selected Package Glow */
+    .pkg-selected {
+      border: 2px solid var(--gold-accent) !important;
+      background: linear-gradient(145deg, var(--bg-card-hover), rgba(245, 158, 11, 0.16)) !important;
+      box-shadow: 0 0 24px var(--accent-glow), inset 0 0 12px rgba(245, 158, 11, 0.2) !important;
+      transform: translateY(-3px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-main);
+      border-radius: 9999px;
+    }
+
+    /* Apsara Canvas Overlay */
+    #apsara-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="kbach-bg relative selection:bg-amber-500 selection:text-black">
+
+  <!-- Floating Khmer Lotus & Golden Apsara Sparkles Canvas -->
+  <canvas id="apsara-canvas"></canvas>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 backdrop-blur-xl bg-black/40">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <!-- Brand Logo (Click returns to Home) -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="relative w-11 h-11 rounded-2xl flex items-center justify-center border border-amber-400/50 bg-gradient-to-br from-amber-500/20 via-purple-600/20 to-pink-500/20 shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform">
+            <!-- Custom SVG Khmer Apsara Crown (មកុដអប្សរា) -->
+            <svg class="w-7 h-7 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.7)]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 4L35 16L32 20L29 16L32 4Z" fill="currentColor"/>
+              <path d="M32 18C26 18 21 24 19 32H45C43 24 38 18 32 18Z" stroke="currentColor" stroke-width="2.5" fill="rgba(251,191,36,0.2)"/>
+              <path d="M14 34C10 29 8 24 10 20C13 23 16 27 18 33" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M50 34C54 29 56 24 54 20C51 23 48 27 46 33" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M15 36H49L46 43H18L15 36Z" fill="currentColor"/>
+              <circle cx="32" cy="27" r="2.5" fill="#FFFBEB"/>
+              <path d="M21 47C24 51 40 51 43 47" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl sm:text-2xl font-extrabold tracking-wide apsara-gold-text font-num">APSARORA</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/30 font-semibold">KH</span>
+            </div>
+            <p class="text-[11px] text-slate-300/80 leading-tight">អប្សរ៉ូរ៉ា • Top Up Robux ខ្មែរ</p>
+          </div>
+        </button>
+
+        <!-- Right Controls: Guide Button, Single Theme Cycle Button, Telegram -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Guide / Instructions Quick Button -->
+          <button onclick="openGuideSection()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-amber-200 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-scroll text-amber-400"></i>
+            <span class="hidden sm:inline">ការណែនាំ</span>
+          </button>
+
+          <!-- SINGLE THEME CYCLE BUTTON (Cycles 4 colors on every click without showing swatches) -->
+          <button id="themeCycleBtn" onclick="cycleTheme()" title="ចុចដើម្បីប្តូរពណ៌ផ្ទៃ (ប្តូរពណ៌ស្វ័យប្រវត្តិ)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/40 bg-white/10 hover:bg-white/15 text-white flex items-center gap-2 shadow-md transition active:scale-95">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+            <span id="themeLabel" class="hidden md:inline">ស្វាយ-ផ្កាឈូក</span>
+          </button>
+
+          <!-- Direct Telegram Link -->
+          <a href="https://t.me/apsaroratopup" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-telegram text-base"></i>
+            <span class="hidden sm:inline">Telegram</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: HOME PAGE (ទំព័រដើម)                                          -->
+    <!-- ===================================================================== -->
+    <main id="homeView" class="flex-1 hero-backdrop">
+      <div class="max-w-6xl mx-auto px-4 pt-8 pb-16">
+        
+        <!-- Khmer Apsara Hero Banner -->
+        <div class="relative rounded-3xl apsara-card p-6 sm:p-10 mb-10 overflow-hidden">
+          <!-- Decorative Apsara Golden Ornament Corner -->
+          <div class="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-52 h-52 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent-main);"></div>
+
+          <div class="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+            <div class="text-center md:text-left max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-4">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>ស្វាគមន៍មកកាន់ Apsarora • សេវាកម្មបញ្ចូល Robux រហ័ស និងទំនុកចិត្ត</span>
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-3">
+                បញ្ចូល <span class="apsara-gold-text">ROBUX</span> ជាមួយរចនាបថអប្សរាខ្មែរទំនើប
+              </h1>
+              <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                ជ្រើសរើសសេវាកម្មបញ្ចូល Robux ដ៏សម្បូរបែប តម្លៃសមរម្យ សុវត្ថិភាពខ្ពស់ និងផ្ញើវិក្កយបត្រភ្លាមៗទៅកាន់ Telegram របស់យើង។
+              </p>
+
+              <!-- Search Input (ស្វែងរកហ្គេម) -->
+              <div class="relative max-w-md mx-auto md:mx-0">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                  type="text" 
+                  id="gameSearchInput"
+                  oninput="filterGames()"
+                  placeholder="ស្វែងរកហ្គេម (ឧ. Roblox)..." 
+                  class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-slate-400 shadow-inner"
+                />
+              </div>
+            </div>
+
+            <!-- Apsara Emblem Visual -->
+            <div class="animate-apsara-float flex-shrink-0">
+              <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full flex items-center justify-center border-2 border-amber-400/40 bg-gradient-to-b from-amber-500/20 to-transparent shadow-[0_0_50px_rgba(245,158,11,0.25)]">
+                <!-- Sacred Apsara Mandala SVG -->
+                <svg class="w-32 h-32 sm:w-36 sm:h-36 text-amber-300" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <circle cx="60" cy="60" r="42" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+                  <!-- Crown Spire -->
+                  <path d="M60 12L65 32L60 38L55 32L60 12Z" fill="currentColor"/>
+                  <path d="M46 36L52 24L56 36H46Z" fill="currentColor" opacity="0.85"/>
+                  <path d="M74 36L68 24L64 36H74Z" fill="currentColor" opacity="0.85"/>
+                  <!-- Crown Base -->
+                  <path d="M36 48C38 38 48 34 60 34C72 34 82 38 84 48H36Z" fill="rgba(251,191,36,0.25)" stroke="currentColor" stroke-width="2"/>
+                  <!-- Apsara Ear Ornaments (Kbach) -->
+                  <path d="M34 48C26 52 24 62 30 68C32 62 34 56 37 52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M86 48C94 52 96 62 90 68C88 62 86 56 83 52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Lotus Petals at Base -->
+                  <path d="M60 96C50 86 44 78 60 72C76 78 70 86 60 96Z" fill="currentColor" opacity="0.9"/>
+                  <path d="M44 90C36 82 36 74 48 74C52 80 50 86 44 90Z" fill="currentColor" opacity="0.7"/>
+                  <path d="M76 90C84 82 84 74 72 74C68 80 70 86 76 90Z" fill="currentColor" opacity="0.7"/>
+                  <circle cx="60" cy="56" r="5" fill="#FFFBEB"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Game Selection (ជ្រើសរើសហ្គេម - Roblox) -->
+        <div class="mb-12">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2.5">
+              <span class="w-2 h-6 rounded-full bg-amber-400 inline-block"></span>
+              <span>ជ្រើសរើសហ្គេម (Select Game)</span>
+            </h2>
+            <span class="text-xs text-slate-400">ចុចលើ Roblox ដើម្បីចូលទិញ</span>
+          </div>
+
+          <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Roblox Card -->
+            <div data-game="roblox" onclick="openRobloxPage('instant')" class="group cursor-pointer rounded-3xl apsara-card p-5 flex items-center gap-4 relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-r from-amber-500/0 via-amber-500/5 to-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              
+              <!-- Roblox Custom Stylized SVG Icon -->
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-amber-400/40 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                <svg class="w-12 h-12 text-white transform -rotate-12" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="10" width="44" height="44" rx="6" fill="currentColor"/>
+                  <rect x="26" y="26" width="12" height="12" rx="1.5" fill="#0f172a"/>
+                </svg>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="text-xl font-extrabold font-num text-white group-hover:text-amber-300 transition-colors">ROBLOX</h3>
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ពេញនិយម</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-3">បញ្ចូល Robux មាន ២ ជម្រើស (រហ័ស & Game Pass)</p>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 group-hover:translate-x-1 transition-transform">
+                  <span>ចូលទិញឥឡូវនេះ</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+          <p id="noGameMsg" class="hidden text-center text-slate-400 py-8">រកមិនឃើញហ្គេមដែលអ្នកស្វែងរកទេ។ សូមសាកល្បងពាក្យ "Roblox"។</p>
+        </div>
+
+        <!-- Section 2: Only Two Core Modes on Home Page (មុខងារទាំងពីរនៅទំព័រដើម) -->
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2.5">
+              <span class="w-2 h-6 rounded-full" style="background: var(--accent-main);"></span>
+              <span>សេវាកម្ម Top Up ទាំង ២ ប្រភេទ</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Mode 1 Card: Instant Top-Up -->
+            <div onclick="openRobloxPage('instant')" class="cursor-pointer rounded-3xl apsara-card p-6 sm:p-7 relative overflow-hidden group">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                  រហ័សទាន់ចិត្ត
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">
+                1. Top-up រហ័សដាក់ភ្លាមបានភ្លាម
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                បញ្ចូល Robux ចូលគណនីភ្លាមៗបន្ទាប់ពីបង់ប្រាក់រួចរាល់ (ចាប់ពី 100 ដល់ 6000 Robux)។ តម្រូវឱ្យពិនិត្យលក្ខខណ្ឌគណនីជាមុន។
+              </p>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <span class="text-xs text-slate-400">ចាប់ផ្តើមពី <strong class="text-amber-300 font-num">$1.25</strong></span>
+                <span class="px-4 py-2 rounded-xl text-xs font-bold text-white apsara-btn">
+                  ជ្រើសរើសមុខងារនេះ <i class="fa-solid fa-chevron-right ml-1"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Mode 2 Card: Game Pass (5-7 Days) -->
+            <div onclick="openRobloxPage('gamepass')" class="cursor-pointer rounded-3xl apsara-card p-6 sm:p-7 relative overflow-hidden group">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl border border-white/20" style="background: rgba(255,255,255,0.08); color: var(--accent-main);">
+                  <i class="fa-solid fa-ticket"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200 border border-white/15">
+                  រង់ចាំ 5 - 7 ថ្ងៃ
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">
+                2. មុខងារ Game Pass (ត្រូវការចាំរយៈពេល 5 ទៅ 7 ថ្ងៃ)
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                តម្លៃធូរថ្លៃពិសេស! ទិញតាមរយៈ Gamepass ឬ Private Server (ចាប់ពី 50 ដល់ 10,000 Robux) ទទួលបាន Robux ក្នុងរយៈពេល 5 ទៅ 7 ថ្ងៃ។
+              </p>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <span class="text-xs text-slate-400">ចាប់ផ្តើមពី <strong class="text-amber-300 font-num">$0.60</strong></span>
+                <span class="px-4 py-2 rounded-xl text-xs font-bold text-white apsara-btn">
+                  ជ្រើសរើសមុខងារនេះ <i class="fa-solid fa-chevron-right ml-1"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ROBLOX TOP-UP PAGE (ទំព័រ Top Up Roblox ដោយឡែក)              -->
+    <!-- ===================================================================== -->
+    <section id="robloxView" class="hidden flex-1 pb-32">
+      <div class="max-w-6xl mx-auto px-4 pt-6">
+        
+        <!-- Back to Home Breadcrumb -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-200 transition">
+            <i class="fa-solid fa-arrow-left text-amber-400"></i>
+            <span>ត្រឡប់ទៅទំព័រដើម</span>
+          </button>
+
+          <div class="flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-400/25 px-3 py-1.5 rounded-full">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Apsarora Official Top-Up</span>
+          </div>
+        </div>
+
+        <!-- Roblox Header Card -->
+        <div class="rounded-3xl apsara-card p-5 sm:p-7 mb-7 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border border-amber-400/50 flex items-center justify-center shadow-lg">
+              <svg class="w-11 h-11 text-white transform -rotate-12" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="10" width="44" height="44" rx="6" fill="currentColor"/>
+                <rect x="26" y="26" width="12" height="12" rx="1.5" fill="#0f172a"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold font-num tracking-wide text-white">ROBLOX TOP UP</h1>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">បំពេញឈ្មោះគណនី Roblox និងជ្រើសរើសកញ្ចប់ Robux ខាងក្រោម</p>
+            </div>
+          </div>
+
+          <!-- Mode Switcher Tabs -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-black/50 border border-white/10 w-full sm:w-auto">
+            <button id="tabInstant" onclick="switchMode('instant')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bolt"></i>
+              <span>ដាក់ភ្លាមបានភ្លាម</span>
+            </button>
+            <button id="tabGamepass" onclick="switchMode('gamepass')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-clock"></i>
+              <span>Game Pass (5-7 ថ្ងៃ)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 1: Account Input Box (បំពេញឈ្មោះគណនី Roblox) -->
+        <div id="accountInputSection" class="rounded-3xl apsara-card p-5 sm:p-7 mb-7">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-full apsara-btn text-white font-bold font-num flex items-center justify-center text-sm">1</span>
+            <h2 class="text-lg font-bold text-white">បំពេញព័ត៌មានគណនី Roblox របស់អ្នក</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="robloxUsername" class="block text-xs sm:text-sm font-medium text-amber-200 mb-2">
+                ឈ្មោះគណនី Roblox (Roblox Username) <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                  type="text" 
+                  id="robloxUsername" 
+                  oninput="clearUsernameError()"
+                  placeholder="បញ្ចូលឈ្មោះ Roblox Username របស់អ្នក..." 
+                  class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-slate-400"
+                />
+              </div>
+              <p id="usernameErrorMsg" class="hidden text-xs text-rose-400 font-semibold mt-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>សូមបំពេញឈ្មោះគណនី Roblox របស់អ្នកជាមុនសិន ទើបអាចទទួលវិក្កយបត្របាន!</span>
+              </p>
+            </div>
+
+            <!-- Optional Gamepass Link Input (Shown especially for Gamepass Mode) -->
+            <div id="gamepassLinkWrapper" class="hidden">
+              <label for="gamepassLink" class="block text-xs sm:text-sm font-medium text-slate-300 mb-2">
+                តំណភ្ជាប់ Gamepass ឬ Private Server (បើមាន)
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-link absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                  type="text" 
+                  id="gamepassLink" 
+                  placeholder="https://www.roblox.com/game-pass/..." 
+                  class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-slate-400"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Banner based on Active Mode -->
+          <div id="instantStatusNotice" class="mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+              <span>ជៀសវាងគណនីជាប់ <strong>Select, Uncheck, Kid</strong> (មិនអាចបញ្ចូលបាន និងមិនមាន Refund ទេ)។</span>
+            </div>
+            <button onclick="showInstantWarningModal()" class="underline font-semibold text-amber-300 hover:text-white">
+              អានលក្ខខណ្ឌម្តងទៀត
+            </button>
+          </div>
+
+          <div id="gamepassStatusNotice" class="hidden mt-4 p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/30 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-sky-400"></i>
+              <span>ត្រូវការរង់ចាំ <strong>5 ទៅ 7 ថ្ងៃ</strong>។ សូមកំណត់តម្លៃ Gamepass ឱ្យត្រូវតាមតារាងណែនាំខាងក្រោម។</span>
+            </div>
+            <button onclick="scrollToInstructions()" class="underline font-semibold text-amber-300 hover:text-white">
+              មើលតារាងតម្លៃ Gamepass
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Package Grid (ជ្រើសរើសកញ្ចប់ Robux) -->
+        <div class="rounded-3xl apsara-card p-5 sm:p-7 mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full apsara-btn text-white font-bold font-num flex items-center justify-center text-sm">2</span>
+              <div>
+                <h2 id="packageSectionTitle" class="text-lg font-bold text-white">ជ្រើសរើសកញ្ចប់ Robux (ដាក់ភ្លាមបានភ្លាម)</h2>
+                <p id="packageSectionSubtitle" class="text-xs text-slate-400">ចុចលើកញ្ចប់ដែលអ្នកចង់ទិញ ដើម្បីបង្ហាញប៊ូតុង Pay / បង់ប្រាក់</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Packages Container -->
+          <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- STEP 3: INSTRUCTIONS & GAMEPASS PRICE TABLE (ទីតាំងសរសេរការណែនាំ) -->
+        <!-- ================================================================= -->
+        <div id="instructionsSection" class="rounded-3xl apsara-card p-6 sm:p-8 border border-amber-400/30">
+          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-amber-300">ការណែនាំអំពីការទិញ Robux៖</h2>
+              <p class="text-xs text-slate-400">សូមអានការណែនាំ និងពិនិត្យតារាងតម្លៃ Gamepass ខាងក្រោម</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Column: 5 Steps & Note -->
+            <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-200 leading-relaxed">
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-bold font-num flex items-center justify-center flex-shrink-0 text-sm">1</span>
+                <p>Robux នឹងត្រូវបានផ្ញើជូនតាមរយៈតំណភ្ជាប់ Gamepass ឬ Private Server។</p>
+              </div>
+
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-bold font-num flex items-center justify-center flex-shrink-0 text-sm">2</span>
+                <p>ប្រសិនបើអ្នកមិនទាន់មាន Gamepass ឬ Private Server ទេ សូមបង្កើតវាជាមុនសិន។ អ្នកអាចអនុវត្តតាមការណែនាំ <strong>"Robux ក្នុងរយៈពេល 5 ថ្ងៃ"</strong> ដែលយើងបានផ្តល់ជូន។</p>
+              </div>
+
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-bold font-num flex items-center justify-center flex-shrink-0 text-sm">3</span>
+                <p>បន្ទាប់ពីបង្កើត Gamepass ឬ Private Server បានជោគជ័យហើយ សូមកំណត់តម្លៃ Gamepass នោះឱ្យស្របតាមចំនួន Robux ដែលអ្នកចង់ទិញ។ ឧទាហរណ៍៖ ប្រសិនបើអ្នកចង់ទិញ Robux ចំនួន <strong class="text-amber-300">100</strong> សូមកំណត់តម្លៃ Gamepass នោះឱ្យស្មើនឹង <strong class="text-amber-300">143 Robux</strong>។</p>
+              </div>
+
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-bold font-num flex items-center justify-center flex-shrink-0 text-sm">4</span>
+                <p>បន្ទាប់ពីបញ្ចប់ការរៀបចំ Gamepass ឬ Private Server រួចរាល់ហើយ អ្នកអាចបន្តធ្វើការបញ្ជាទិញបាន។</p>
+              </div>
+
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-bold font-num flex items-center justify-center flex-shrink-0 text-sm">5</span>
+                <p>យើងនឹងធ្វើការទិញ Gamepass ឬ Private Server របស់អ្នក ហើយ Robux នឹងត្រូវបានបញ្ចូលទៅក្នុងគណនីរបស់អ្នកដោយស្វ័យប្រវត្តិ ក្នុងរយៈពេលយ៉ាងយូរ <strong>5 ថ្ងៃ</strong>។</p>
+              </div>
+
+              <!-- Important Risk Note (ចំណាំ) -->
+              <div class="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm mt-4">
+                <div class="font-bold text-rose-300 flex items-center gap-2 mb-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span>ចំណាំ៖</span>
+                </div>
+                <p>
+                  ការធ្វើប្រតិបត្តិការតាមរយៈ Gamepass ឬ Private Server អាចប្រឈមនឹងហានិភ័យនៃការត្រូវបានហាមឃាត់គណនី (Banned) ជាពិសេសប្រសិនបើមានការទិញក្នុងចំនួនច្រើន។ អ្នកទិញម្នាក់ៗត្រូវតែយល់ដឹង និងទទួលយកហានិភ័យនេះ។
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Gamepass Price Table (តារាងតម្លៃ Gamepass) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-black/45 border border-amber-400/30 p-5">
+                <h3 class="text-base font-bold text-amber-300 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-table-list"></i>
+                  <span>តារាងតម្លៃ Gamepass៖</span>
+                </h3>
+                <div class="divide-y divide-white/10 text-sm">
+                  <div class="py-2 flex justify-between text-slate-400 font-semibold text-xs">
+                    <span>ចំនួន Robux ដែលទទួលបាន</span>
+                    <span>តម្លៃត្រូវដាក់លើ Gamepass</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">100 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 143</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">200 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 286</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">300 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 429</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">400 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 572</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">500 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 715</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">600 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 858</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">700 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 1000</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">800 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 1143</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">900 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 1286</span>
+                  </div>
+                  <div class="py-2.5 flex justify-between items-center">
+                    <span class="font-bold text-white font-num">1000 Robux</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-semibold font-num">តម្លៃ Gamepass 1429</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Bottom Checkout Bar (បង្ហាញប៊ូតុង Pay / បង់ប្រាក់ ពេលជ្រើសរើសកញ្ចប់រួច) -->
+      <div id="stickyCheckoutBar" class="hidden fixed bottom-0 left-0 right-0 z-40 border-t border-amber-400/40 backdrop-blur-2xl bg-black/85 shadow-[0_-10px_40px_rgba(0,0,0,0.75)]">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-300" id="checkoutModeLabel">ដាក់ភ្លាមបានភ្លាម</div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg sm:text-xl font-extrabold text-white font-num" id="checkoutRobuxAmount">100 Robux</span>
+                <span class="text-sm sm:text-base font-bold text-amber-300 font-num" id="checkoutPriceAmount">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="handlePayClick()" class="px-6 sm:px-8 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold text-white apsara-btn flex items-center gap-2">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Pay / បង់ប្រាក់</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black/40 py-6 mt-auto">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-amber-300 font-num">APSARORA</span>
+          <span>• សេវាកម្មបញ្ចូល Robux ខ្មែររហ័ស និងសុវត្ថិភាព</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://t.me/apsaroratopup" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline flex items-center gap-1.5">
+            <i class="fa-brands fa-telegram"></i>
+            <span>@apsaroratopup</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: INSTANT TOP-UP PRE-ENTRY WARNING MODAL                         -->
+  <!-- (បង្ហាញការបញ្ជាក់មុនចូល Top-up ដាក់ភ្លាមបានភ្លាម)                        -->
+  <!-- ======================================================================= -->
+  <div id="instantWarningModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-lg rounded-3xl apsara-card border-2 border-amber-400/50 p-6 sm:p-8 relative shadow-[0_0_60px_rgba(245,158,11,0.3)] animate-[fadeIn_0.25s_ease-out]">
+      
+      <!-- Header -->
+      <div class="text-center mb-5">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl mx-auto mb-3">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-amber-300">
+          សូមអានព័ត៌មានមុនពេល បញ្ជាទិញ
+        </h3>
+      </div>
+
+      <!-- Avoid Account Types Box -->
+      <div class="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 mb-5 text-center">
+        <p class="text-sm text-rose-200 mb-3 font-medium">
+          ក្នុងមុខងារ top up Robux ដាក់ភ្លាមបានភ្លាម សូមជៀសវាងនូវ account:
+        </p>
+        <div class="flex items-center justify-center gap-2.5 flex-wrap">
+          <span class="px-3.5 py-1 rounded-xl bg-rose-600/40 border border-rose-400/50 text-white font-bold font-num text-sm">Select</span>
+          <span class="px-3.5 py-1 rounded-xl bg-rose-600/40 border border-rose-400/50 text-white font-bold font-num text-sm">Uncheck</span>
+          <span class="px-3.5 py-1 rounded-xl bg-rose-600/40 border border-rose-400/50 text-white font-bold font-num text-sm">Kid</span>
+        </div>
+      </div>
+
+      <!-- Numbered Rules 1, 2, 3 -->
+      <div class="space-y-3 text-sm text-slate-200 mb-5">
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-black font-extrabold font-num flex items-center justify-center flex-shrink-0 text-xs">1</span>
+          <p>គណនី Roblox ដែលជាប់ <strong>Select, Uncheck ឬ Kid</strong> មិនអាចបញ្ចូល Robux បានទេ</p>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-black font-extrabold font-num flex items-center justify-center flex-shrink-0 text-xs">2</span>
+          <p>សូមពិនិត្យគណនីរបស់អ្នកឲ្យបានច្បាស់ មុនពេល បញ្ជាទិញ</p>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-black font-extrabold font-num flex items-center justify-center flex-shrink-0 text-xs">3</span>
+          <p>បន្ទាប់ពីបញ្ចូល Robux រួច មិនអាចសងប្រាក់វិញ (Refund) បានទេ</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-center text-amber-200/90 mb-6">
+        ដូច្នេះហើយអ្នកទិញត្រូវពិនិត្យមើលព័ត៌មានឱ្យច្បាស់មុននឹងធ្វើការបញ្ជាទិញ។
+      </p>
+
+      <!-- Agree Button (យល់ព្រម) -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="declineInstantWarning()" class="sm:w-1/3 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-300 font-semibold text-sm transition">
+          បោះបង់
+        </button>
+        <button onclick="acceptInstantWarning()" class="sm:w-2/3 py-3.5 rounded-2xl apsara-btn text-white font-extrabold text-base flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check-circle"></i>
+          <span>យល់ព្រម</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: ORDER RECEIPT & DIRECT TELEGRAM SEND (វិក្កយបត្រ)               -->
+  <!-- ======================================================================= -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-3xl apsara-card border-2 border-amber-400/60 p-6 sm:p-7 relative shadow-[0_0_60px_rgba(245,158,11,0.35)]">
+      
+      <!-- Close X -->
+      <button onclick="closeReceiptModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Receipt Header -->
+      <div class="text-center pb-4 border-b border-dashed border-white/20">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold mb-2">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>វិក្កយបត្របញ្ជាទិញជោគជ័យ</span>
+        </div>
+        <h3 class="text-2xl font-extrabold apsara-gold-text font-num">APSARORA RECEIPT</h3>
+        <p class="text-xs text-slate-400 mt-1" id="receiptDateTime">05 Dec 2026 • 20:30</p>
+      </div>
+
+      <!-- Receipt Details -->
+      <div class="py-4 space-y-3 text-sm border-b border-dashed border-white/20">
+        <div class="flex justify-between">
+          <span class="text-slate-400">លេខវិក្កយបត្រ (Order ID):</span>
+          <span class="font-bold font-num text-amber-300" id="receiptOrderId">#APS-8821</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">ឈ្មោះគណនី Roblox:</span>
+          <span class="font-extrabold text-white font-num" id="receiptUsername">Player123</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">ប្រភេទសេវាកម្ម:</span>
+          <span class="font-semibold text-slate-200" id="receiptServiceType">ដាក់ភ្លាមបានភ្លាម</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">ចំនួន Robux:</span>
+          <span class="font-extrabold text-amber-300 font-num text-base" id="receiptRobux">100 Robux</span>
+        </div>
+        <div id="receiptGamepassPriceRow" class="hidden flex justify-between">
+          <span class="text-slate-400">តម្លៃត្រូវដាក់លើ Gamepass:</span>
+          <span class="font-bold text-sky-300 font-num" id="receiptGamepassSetPrice">143 Robux</span>
+        </div>
+        <div id="receiptLinkRow" class="hidden flex justify-between gap-4">
+          <span class="text-slate-400 flex-shrink-0">តំណភ្ជាប់:</span>
+          <span class="text-xs text-slate-300 truncate max-w-[190px]" id="receiptLinkText">-</span>
+        </div>
+        <div class="pt-2 border-t border-white/10 flex justify-between items-center">
+          <span class="font-bold text-white">ទឹកប្រាក់សរុប (Total):</span>
+          <span class="text-2xl font-extrabold text-emerald-400 font-num" id="receiptTotalPrice">$1.25</span>
+        </div>
+      </div>
+
+      <!-- Short Receipt Preview Box -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+          <span>វិក្កយបត្រខ្លីសម្រាប់ផ្ញើទៅ Telegram៖</span>
+          <button onclick="copyShortReceipt()" class="text-amber-300 hover:underline flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i>
+            <span id="copyBtnText">ចម្លងទុក</span>
+          </button>
+        </div>
+        <textarea id="shortReceiptText" readonly rows="4" class="w-full p-3 rounded-xl bg-black/60 border border-white/15 text-xs text-slate-200 font-mono focus:outline-none resize-none"></textarea>
+      </div>
+
+      <!-- Direct Telegram Send Button -->
+      <div class="mt-5 space-y-2.5">
+        <a id="telegramDirectSendBtn" href="https://t.me/apsaroratopup" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-sky-500/30 transition transform active:scale-95">
+          <i class="fa-brands fa-telegram text-xl"></i>
+          <span>ផ្ញើវិក្កយបត្រទៅ Telegram ផ្ទាល់</span>
+        </a>
+        <p class="text-[11px] text-center text-slate-400">
+          ចុចប៊ូតុងខាងលើដើម្បីបើក <span class="text-sky-300 font-semibold">@apsaroratopup</span> ជាមួយវិក្កយបត្ររបស់អ្នកដោយស្វ័យប្រវត្តិ
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT LOGIC                                                        -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. Theme Cycling Configuration (4 Themes in 1 Button)
+    const themes = [
+      { id: 'default', name: 'ស្វាយ-ផ្កាឈូក' },
+      { id: 'pink',    name: 'ផ្កាឈូក' },
+      { id: 'red',     name: 'ក្រហម' },
+      { id: 'green',   name: 'បៃតង' }
+    ];
+    let currentThemeIndex = 0;
+
+    function cycleTheme() {
+      currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+      const selected = themes[currentThemeIndex];
+      if (selected.id === 'default') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', selected.id);
+      }
+      document.getElementById('themeLabel').textContent = selected.name;
+    }
+
+    // 2. Packages Data (Exact Prices Provided by User)
+    // Mode 1: Top-up រហ័សដាក់ភ្លាមបានភ្លាម (Instant Top-Up)
+    const instantPackages = [
+      { robux: 100,  price: 1.25 },
+      { robux: 200,  price: 2.10 },
+      { robux: 300,  price: 3.00 },
+      { robux: 400,  price: 3.90 },
+      { robux: 500,  price: 4.85 },
+      { robux: 600,  price: 5.80 },
+      { robux: 700,  price: 6.70 },
+      { robux: 800,  price: 7.60 },
+      { robux: 900,  price: 8.50 },
+      { robux: 1000, price: 9.20 },
+      { robux: 1500, price: 13.80 },
+      { robux: 2000, price: 17.90 },
+      { robux: 3000, price: 27.00 },
+      { robux: 5000, price: 45.00 },
+      { robux: 6000, price: 52.50 }
+    ];
+
+    // Mode 2: Game Pass (ត្រូវការចាំរយៈពេល 5 ទៅ 7 ថ្ងៃ)
+    const gamepassPackages = [
+      { robux: 50,    price: 0.60,  gpSet: 72 },
+      { robux: 70,    price: 0.80,  gpSet: 100 },
+      { robux: 100,   price: 1.00,  gpSet: 143 },
+      { robux: 200,   price: 1.90,  gpSet: 286 },
+      { robux: 300,   price: 2.80,  gpSet: 429 },
+      { robux: 400,   price: 3.70,  gpSet: 572 },
+      { robux: 500,   price: 4.60,  gpSet: 715 },
+      { robux: 600,   price: 5.50,  gpSet: 858 },
+      { robux: 700,   price: 6.40,  gpSet: 1000 },
+      { robux: 800,   price: 7.30,  gpSet: 1143 },
+      { robux: 900,   price: 8.20,  gpSet: 1286 },
+      { robux: 1000,  price: 8.80,  gpSet: 1429 },
+      { robux: 1500,  price: 12.80, gpSet: 2143 },
+      { robux: 2000,  price: 17.20, gpSet: 2858 },
+      { robux: 3000,  price: 26.00, gpSet: 4286 },
+      { robux: 5000,  price: 44.00, gpSet: 7143 },
+      { robux: 6000,  price: 52.00, gpSet: 8572 },
+      { robux: 7000,  price: 60.00, gpSet: 10000 },
+      { robux: 8000,  price: 69.00, gpSet: 11429 },
+      { robux: 9000,  price: 77.00, gpSet: 12858 },
+      { robux: 10000, price: 86.00, gpSet: 14286 }
+    ];
+
+    // App State
+    let activeMode = 'instant'; // 'instant' | 'gamepass'
+    let instantWarningAccepted = false;
+    let selectedPackage = null;
+
+    // 3. Navigation & Search
+    function navigateTo(view) {
+      const homeView = document.getElementById('homeView');
+      const robloxView = document.getElementById('robloxView');
+      if (view === 'home') {
+        homeView.classList.remove('hidden');
+        robloxView.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (view === 'roblox') {
+        homeView.classList.add('hidden');
+        robloxView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openRobloxPage(mode) {
+      navigateTo('roblox');
+      switchMode(mode);
+    }
+
+    function openGuideSection() {
+      navigateTo('roblox');
+      if (activeMode === 'instant' && !instantWarningAccepted) {
+        // Switch silently to gamepass or scroll directly to instructions
+        renderModeUI('gamepass');
+      }
+      setTimeout(() => {
+        scrollToInstructions();
+      }, 100);
+    }
+
+    function scrollToInstructions() {
+      const el = document.getElementById('instructionsSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterGames() {
+      const q = document.getElementById('gameSearchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('#gamesGrid > div');
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const name = card.getAttribute('data-game');
+        if (!q || name.includes(q) || 'robux'.includes(q)) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      document.getElementById('noGameMsg').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    // 4. Mode Switching & Instant Warning Enforcement
+    function switchMode(mode) {
+      if (mode === 'instant' && !instantWarningAccepted) {
+        // Show mandatory pre-entry warning modal first
+        showInstantWarningModal();
+        return;
+      }
+      renderModeUI(mode);
+    }
+
+    function showInstantWarningModal() {
+      document.getElementById('instantWarningModal').classList.remove('hidden');
+    }
+
+    function acceptInstantWarning() {
+      instantWarningAccepted = true;
+      document.getElementById('instantWarningModal').classList.add('hidden');
+      renderModeUI('instant');
+    }
+
+    function declineInstantWarning() {
+      document.getElementById('instantWarningModal').classList.add('hidden');
+      // If user hasn't accepted instant warning, default safely to Gamepass mode on Roblox page
+      renderModeUI('gamepass');
+    }
+
+    function renderModeUI(mode) {
+      activeMode = mode;
+      selectedPackage = null;
+      document.getElementById('stickyCheckoutBar').classList.add('hidden');
+
+      const tabInstant = document.getElementById('tabInstant');
+      const tabGamepass = document.getElementById('tabGamepass');
+      const instantNotice = document.getElementById('instantStatusNotice');
+      const gamepassNotice = document.getElementById('gamepassStatusNotice');
+      const gamepassLinkWrapper = document.getElementById('gamepassLinkWrapper');
+      const title = document.getElementById('packageSectionTitle');
+      const subtitle = document.getElementById('packageSectionSubtitle');
+
+      if (mode === 'instant') {
+        tabInstant.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 apsara-btn text-white';
+        tabGamepass.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+        instantNotice.classList.remove('hidden');
+        gamepassNotice.classList.add('hidden');
+        gamepassLinkWrapper.classList.add('hidden');
+        title.textContent = 'ជ្រើសរើសកញ្ចប់ Robux (ដាក់ភ្លាមបានភ្លាម)';
+        subtitle.textContent = 'បញ្ចូលភ្លាមៗបន្ទាប់ពីបង់ប្រាក់ • ចុចលើកញ្ចប់ដើម្បីបង្ហាញប៊ូតុង Pay / បង់ប្រាក់';
+      } else {
+        tabGamepass.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 apsara-btn text-white';
+        tabInstant.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+        instantNotice.classList.add('hidden');
+        gamepassNotice.classList.remove('hidden');
+        gamepassLinkWrapper.classList.remove('hidden');
+        title.textContent = 'ជ្រើសរើសកញ្ចប់ Game Pass (រង់ចាំ 5 ទៅ 7 ថ្ងៃ)';
+        subtitle.textContent = 'តម្លៃពិសេសតាមរយៈ Gamepass ឬ Private Server • ចុចលើកញ្ចប់ដើម្បីបង្ហាញប៊ូតុង Pay / បង់ប្រាក់';
+      }
+
+      renderPackages();
+    }
+
+    // 5. Render Robux Packages
+    function renderPackages() {
+      const grid = document.getElementById('packagesGrid');
+      const list = activeMode === 'instant' ? instantPackages : gamepassPackages;
+
+      grid.innerHTML = list.map((pkg, idx) => {
+        const formattedPrice = pkg.price % 1 === 0 ? `$${pkg.price}` : `$${pkg.price.toFixed(2)}`;
+        const gpBadge = activeMode === 'gamepass'
+          ? `<div class="mt-2 text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10 font-num">Set GP: ${pkg.gpSet} R$</div>`
+          : `<div class="mt-2 text-[10px] px-2 py-0.5 rounded-md bg-amber-400/10 text-amber-300/90 border border-amber-400/20">ដាក់ភ្លាមបានភ្លាម</div>`;
+
+        return `
+          <button 
+            type="button"
+            onclick="selectPackage(${idx})" 
+            id="pkgCard-${idx}"
+            class="pkg-card text-left rounded-2xl apsara-card p-4 flex flex-col justify-between transition-all duration-200 focus:outline-none relative overflow-hidden group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                  <!-- Robux Hexagonal Coin Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L21 7V17L12 22L3 17V7L12 2ZM12 6.5L7 9.3V14.7L12 17.5L17 14.7V9.3L12 6.5ZM10 10H14V14H10V10Z"/>
+                  </svg>
+                </span>
+                <span class="text-base sm:text-lg font-extrabold font-num text-emerald-400">${formattedPrice}</span>
+              </div>
+              <div class="text-lg sm:text-xl font-extrabold font-num text-white group-hover:text-amber-300 transition-colors">
+                ${pkg.robux.toLocaleString()} <span class="text-xs font-normal text-slate-300">Robux</span>
+              </div>
+            </div>
+            ${gpBadge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPackage(index) {
+      const list = activeMode === 'instant' ? instantPackages : gamepassPackages;
+      selectedPackage = list[index];
+
+      // Highlight selected card
+      document.querySelectorAll('.pkg-card').forEach((card, i) => {
+        if (i === index) {
+          card.classList.add('pkg-selected');
+        } else {
+          card.classList.remove('pkg-selected');
+        }
+      });
+
+      // Update & show sticky Pay / បង់ប្រាក់ bar
+      const formattedPrice = selectedPackage.price % 1 === 0
+        ? `$${selectedPackage.price}`
+        : `$${selectedPackage.price.toFixed(2)}`;
+
+      document.getElementById('checkoutModeLabel').textContent =
+        activeMode === 'instant' ? 'Top-up ដាក់ភ្លាមបានភ្លាម' : 'Game Pass (5 - 7 ថ្ងៃ)';
+      document.getElementById('checkoutRobuxAmount').textContent = `${selectedPackage.robux.toLocaleString()} Robux`;
+      document.getElementById('checkoutPriceAmount').textContent = formattedPrice;
+      document.getElementById('stickyCheckoutBar').classList.remove('hidden');
+    }
+
+    // 6. Pay Validation & Receipt Generation
+    function clearUsernameError() {
+      const input = document.getElementById('robloxUsername');
+      const err = document.getElementById('usernameErrorMsg');
+      input.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/40');
+      err.classList.add('hidden');
+    }
+
+    function handlePayClick() {
+      if (!selectedPackage) return;
+
+      const usernameInput = document.getElementById('robloxUsername');
+      const username = usernameInput.value.trim();
+
+      // STRICT RULE: Receipt is ONLY provided when buyer fills in Roblox Account Username
+      if (!username) {
+        usernameInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/40');
+        document.getElementById('usernameErrorMsg').classList.remove('hidden');
+        document.getElementById('accountInputSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        usernameInput.focus();
+        return;
+      }
+
+      generateAndShowReceipt(username);
+    }
+
+    function generateAndShowReceipt(username) {
+      const orderId = 'APS-' + Math.floor(100000 + Math.random() * 900000);
+      const now = new Date();
+      const dateStr = now.toLocaleString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const formattedPrice = selectedPackage.price % 1 === 0
+        ? `$${selectedPackage.price}`
+        : `$${selectedPackage.price.toFixed(2)}`;
+
+      const serviceLabel = activeMode === 'instant'
+        ? 'Top-up ដាក់ភ្លាមបានភ្លាម'
+        : 'Game Pass (5 - 7 ថ្ងៃ)';
+
+      const gpLink = document.getElementById('gamepassLink').value.trim();
+
+      // Populate Receipt Modal Fields
+      document.getElementById('receiptOrderId').textContent = `#${orderId}`;
+      document.getElementById('receiptDateTime').textContent = dateStr;
+      document.getElementById('receiptUsername').textContent = username;
+      document.getElementById('receiptServiceType').textContent = serviceLabel;
+      document.getElementById('receiptRobux').textContent = `${selectedPackage.robux.toLocaleString()} Robux`;
+      document.getElementById('receiptTotalPrice').textContent = formattedPrice;
+
+      const gpSetRow = document.getElementById('receiptGamepassPriceRow');
+      const linkRow = document.getElementById('receiptLinkRow');
+
+      if (activeMode === 'gamepass') {
+        gpSetRow.classList.remove('hidden');
+        document.getElementById('receiptGamepassSetPrice').textContent = `${selectedPackage.gpSet} Robux`;
+        if (gpLink) {
+          linkRow.classList.remove('hidden');
+          document.getElementById('receiptLinkText').textContent = gpLink;
+        } else {
+          linkRow.classList.add('hidden');
+        }
+      } else {
+        gpSetRow.classList.add('hidden');
+        linkRow.classList.add('hidden');
+      }
+
+      // Build Short Receipt for Direct Telegram Sending
+      let shortReceipt = `🌸 វិក្កយបត្រ APSARORA TOP-UP 🌸\n`;
+      shortReceipt += `• លេខកូដ: #${orderId}\n`;
+      shortReceipt += `• គណនី Roblox: ${username}\n`;
+      shortReceipt += `• ប្រភេទ: ${serviceLabel}\n`;
+      shortReceipt += `• ចំនួន: ${selectedPackage.robux.toLocaleString()} Robux\n`;
+      if (activeMode === 'gamepass') {
+        shortReceipt += `• តម្លៃ Gamepass: ${selectedPackage.gpSet} Robux\n`;
+        if (gpLink) shortReceipt += `• Link: ${gpLink}\n`;
+      }
+      shortReceipt += `• តម្លៃសរុប: ${formattedPrice}`;
+
+      document.getElementById('shortReceiptText').value = shortReceipt;
+
+      // Direct Telegram Link with Pre-filled Receipt Text
+      const encodedText = encodeURIComponent(shortReceipt);
+      document.getElementById('telegramDirectSendBtn').href = `https://t.me/apsaroratopup?text=${encodedText}`;
+
+      // Show Modal
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    function copyShortReceipt() {
+      const textarea = document.getElementById('shortReceiptText');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const btnText = document.getElementById('copyBtnText');
+        btnText.textContent = 'បានចម្លង!';
+        setTimeout(() => { btnText.textContent = 'ចម្លងទុក'; }, 2000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+    }
+
+    // 7. Khmer Apsara Floating Golden Petals & Sparkles Effect (Canvas)
+    function initApsaraEffect() {
+      const canvas = document.getElementById('apsara-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      class ApsaraPetal {
+        constructor() {
+          this.reset(true);
+        }
+        reset(initial = false) {
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : -20;
+          this.size = 4 + Math.random() * 6;
+          this.speedY = 0.4 + Math.random() * 0.9;
+          this.speedX = (Math.random() - 0.5) * 0.6;
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotSpeed = (Math.random() - 0.5) * 0.02;
+          this.opacity = 0.25 + Math.random() * 0.45;
+          this.isPetal = Math.random() > 0.35; // Lotus/Romduol petal vs golden sparkle
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX + Math.sin(this.y * 0.012) * 0.3;
+          this.rotation += this.rotSpeed;
+          if (this.y > height + 20) {
+            this.reset(false);
+          }
+        }
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          ctx.globalAlpha = this.opacity;
+
+          if (this.isPetal) {
+            // Golden Khmer Lotus / Romduol Petal shape
+            const grad = ctx.createLinearGradient(0, -this.size, 0, this.size);
+            grad.addColorStop(0, '#fde68a');
+            grad.addColorStop(1, '#f59e0b');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, -this.size);
+            ctx.quadraticCurveTo(this.size * 0.9, 0, 0, this.size);
+            ctx.quadraticCurveTo(-this.size * 0.9, 0, 0, -this.size);
+            ctx.fill();
+          } else {
+            // Golden Sparkle Star
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(0, 0, this.size * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      const count = Math.min(36, Math.floor(window.innerWidth / 32));
+      for (let i = 0; i < count; i++) {
+        particles.push(new ApsaraPetal());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    window.onload = function () {
+      initApsaraEffect();
+    };
+  </script>
+</body>
+</html>
